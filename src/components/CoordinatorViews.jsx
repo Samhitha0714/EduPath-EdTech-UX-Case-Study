@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LayoutDashboard,
   BookOpen,
@@ -493,6 +493,15 @@ function StudentEnrolments({ enrolments, onUpdateStatus }) {
   const [flagModalOpen, setFlagModalOpen] = useState(false);
 
   const selected = enrolments.find((e) => e.id === selectedId) || null;
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape' && !flagModalOpen) setSelectedId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected, flagModalOpen]);
 
   const filtered = enrolments.filter((e) => {
     if (statusTab !== 'All' && e.status !== statusTab) return false;

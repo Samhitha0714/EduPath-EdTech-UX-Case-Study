@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -229,6 +229,15 @@ export function EmptyState({ icon: Icon, title, description, actionLabel, onActi
 }
 
 export function ModalDialog({ isOpen, title, onClose, children, footer }) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={title}>

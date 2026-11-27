@@ -50,9 +50,8 @@ export default function App() {
   const [compareIds, setCompareIds] = useState(() => loadStored('edupath_compare_v1', []));
   const [user, setUser] = useState(() => loadStored('edupath_user_v1', DEFAULT_USER));
 
-  const prefs = loadStored('edupath_prefs_v1', { lang: 'en', lowVision: false });
-  const [lang, setLang] = useState(prefs.lang);
-  const [lowVision, setLowVision] = useState(prefs.lowVision);
+  const [lang, setLang] = useState(() => loadStored('edupath_prefs_v1', { lang: 'en', lowVision: false }).lang);
+  const [lowVision, setLowVision] = useState(() => loadStored('edupath_prefs_v1', { lang: 'en', lowVision: false }).lowVision);
 
   const [selectedCourseId, setSelectedCourseId] = useState('c1');
   const [latestEnrolment, setLatestEnrolment] = useState(null);

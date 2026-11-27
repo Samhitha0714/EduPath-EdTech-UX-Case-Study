@@ -509,15 +509,21 @@ Implemented for **Course Listing (कोर्स सूची)** and **Course D
 | Test Case ID | Feature | Test Scenario & Input | Expected Result | Actual Result | Status |
 |--------------|---------|-----------------------|-----------------|---------------|--------|
 | `TC-01..06` | Home, Nav, Categories, Search, Multi-Filters, Sort | Hero search, Categories click, `'Analytics'` + `Short` + `Advanced` filter, Clear All, Sort `fee-low` | Matching list, 0-result empty state, reset, sorted cheapest first | Verified in Vitest (`app.test.jsx`) | **Pass** |
-| `TC-07..08` | Course Details, Compare (≤3), Wishlist | Compare 2 courses, open `/compare`, open Details, toggle Wishlist | Side-by-side table, syllabus opens, Wishlist count updates | Verified in Vitest (`app.test.jsx`) | **Pass** |
-| `TC-09..12, 19..20` | Enrolment Validation, Error Recovery, Confirmation, Dashboard, `localStorage` | Invalid phone `12345` → valid `9876543210` → simulated payment fail → retry → Confirm | Inline phone error, data preserved on fail, Booking ID created & persisted in `localStorage` | Verified in Vitest (`app.test.jsx`) | **Pass** |
-| `TC-13..18` | Coordinator Dashboard, Add/Edit/Delete Course, Enrolment Verify, Notifications | Empty publish error → Add → Edit → Delete confirm modal → Verify `Rohan Verma` → Send notification | Validation alert blocks bad publish; CRUD & `Verified` auto-notification work | Verified in Vitest (`app.test.jsx`) | **Pass** |
+| `TC-07..08` | Course Details, Compare (≤3), Wishlist, Waitlist Modal & `Esc` | Compare 2 courses, open `/compare`, open Details, toggle Wishlist, open Waitlist modal on full cohort & press `Escape` | Side-by-side table, syllabus opens, Wishlist updates, `Escape` closes modal | Verified in Vitest (`app.test.jsx`) | **Pass** |
+| `TC-09..12, 19..20` | Enrolment Validation, Error Recovery, Confirmation, Dashboard, Auth, Notifications, `localStorage` | Invalid phone `12345` → valid `9876543210` → simulated payment fail → retry → Confirm → Dashboard → Mark All Read → Logout/Sign-in | Inline phone error, data preserved on fail, Booking ID persisted in `localStorage`, notifications & auth work | Verified in Vitest (`app.test.jsx`) | **Pass** |
+| `TC-13..18` | Coordinator Dashboard, Add/Edit/Delete Course, Enrolment Verify, Notifications, Profile | Empty publish error → Add → Edit → Delete confirm modal → Verify `Rohan Verma` → Send notification → Profile | Validation alert blocks bad publish; CRUD & `Verified` auto-notification work | Verified in Vitest (`app.test.jsx`) | **Pass** |
 | `TC-A11Y-HI` | Low-Vision Mode & Hindi Localisation | Toggle Low-Vision + `EN / हिंदी`, open `कोर्स सूची` | `data-low-vision="true"`, `data-lang="hi"`, Hindi heading & titles render | Verified in Vitest (`app.test.jsx`) | **Pass** |
+
+### Issues Found & Fixed During Code Inspection
+1. **Keyboard Accessibility (`ModalDialog` & Enrolment Drawer):** Added `Escape` key listeners to close modals and slide-over drawers cleanly (`src/components/ui.jsx`, `src/components/CoordinatorViews.jsx`).
+2. **State Performance (`App.jsx`):** Replaced per-render `loadStored` call with lazy `useState(() => ...)` initializers.
+3. **Production Subpath Deployment (`vite.config.js`):** Added `base: './'` so static assets resolve on both root domains and GitHub Pages.
 
 ### QA Summary Metrics (Actual Executed Results)
 - **ESLint (`npm run lint`):** **0 errors, 0 warnings** (`eslint src`)
-- **Automated Test Suite (`npm test`):** **5/5 integration suites passed** (`vitest run`, covering all 20 functional scenarios, `localStorage` persistence, and accessibility/Hindi attributes)
-- **Production Build (`npm run build`):** **Passed** (`vite build` → `dist/index.html` `0.86 kB`, CSS `20.45 kB`, JS `267.99 kB`)
+- **Automated Test Suite (`npm test`):** **5/5 integration suites passed** (`vitest run`, covering all 20 functional scenarios, auth, notifications, waitlist, `Escape` keyboard dismissal, `localStorage` persistence, and accessibility/Hindi attributes)
+- **Production Build (`npm run build`):** **Passed** (`vite build` → `dist/index.html` `0.86 kB`, CSS `20.45 kB`, JS `268.38 kB`)
+- **CI/CD & Production Deployment Pipeline:** Configured in `.github/workflows/ci-deploy.yml` (runs `npm ci`, `npm run lint`, `npm test`, `npm run build`, and deploys `dist/` to GitHub Pages on push to `main`).
 - **Live Browser QA (`375px`, `390px`, `768px`, `1366px`, `1440px`):** **Blocked (`RESOURCE_EXHAUSTED 429` on browser automation quota)** — Responsive CSS breakpoints (`1080px`, `1024px`, `768px`) and `overflow-x: hidden` are implemented, but manual browser DevTools verification across those 5 widths is still required.
 - **Final Application Status:** **Prototype & Static/Unit QA Verified; Pending Manual Browser Viewport Check, Real Research/Testing, and Figma Authoring.**
 
@@ -553,7 +559,7 @@ EduPath establishes a research-grounded architecture, cohesive 4px Design System
 
 ---
 
-## 50. Installation and Execution Instructions
+## 50. Installation, Execution & Deployment Instructions
 
 ```bash
 npm install
@@ -562,6 +568,8 @@ npm test         # Run Vitest functional & integration tests
 npm run build    # Create production bundle in dist/
 npm run dev      # Start local interactive prototype server
 ```
+
+**Production Deployment (GitHub Pages CI/CD):** Enable **Settings → Pages → Source: GitHub Actions** on `Samhitha0714/EduPath-EdTech-UX-Case-Study`. Every push to `main` runs `.github/workflows/ci-deploy.yml` (`lint → test → build`) and publishes `dist/` automatically.
 
 ---
 
