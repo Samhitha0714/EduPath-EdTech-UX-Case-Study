@@ -514,27 +514,28 @@ Implemented for **Course Listing (कोर्स सूची)** and **Course D
 | `TC-13..18` | Coordinator Dashboard, Add/Edit/Delete Course, Enrolment Verify, Notifications, Profile | Empty publish error → Add → Edit → Delete confirm modal → Verify `Rohan Verma` → Send notification → Profile | Validation alert blocks bad publish; CRUD & `Verified` auto-notification work | Verified in Vitest (`app.test.jsx`) | **Pass** |
 | `TC-A11Y-HI` | Low-Vision Mode & Hindi Localisation | Toggle Low-Vision + `EN / हिंदी`, open `कोर्स सूची` | `data-low-vision="true"`, `data-lang="hi"`, Hindi heading & titles render | Verified in Vitest (`app.test.jsx`) | **Pass** |
 
-### Issues Found & Fixed During Code Inspection
+### Issues Found & Fixed During Code & Browser Inspection
 1. **Keyboard Accessibility (`ModalDialog` & Enrolment Drawer):** Added `Escape` key listeners to close modals and slide-over drawers cleanly (`src/components/ui.jsx`, `src/components/CoordinatorViews.jsx`).
 2. **State Performance (`App.jsx`):** Replaced per-render `loadStored` call with lazy `useState(() => ...)` initializers.
 3. **Production Subpath Deployment (`vite.config.js`):** Added `base: './'` so static assets resolve on both root domains and GitHub Pages.
+4. **Mobile `375px` Hindi + Low-Vision Overflow (`src/styles/app.css`):** Live headless Chrome QA caught a `7px` horizontal header overflow (`scrollWidth: 382` vs `375px`) when both Hindi and Low-Vision (`19px` body / `16px` badges) were enabled simultaneously. Fixed by tightening mobile header gaps/padding and adding `flex-wrap: wrap` to `.course-card-top`, `.course-price-block`, `.mobile-filter-bar`, and `.compare-tray`; re-tested in Chrome (`scrollWidth: 375 <= 375px`, `offenders: []`).
 
 ### QA Summary Metrics (Actual Executed Results)
 - **ESLint (`npm run lint`):** **0 errors, 0 warnings** (`eslint src`)
 - **Automated Test Suite (`npm test`):** **5/5 integration suites passed** (`vitest run`, covering all 20 functional scenarios, auth, notifications, waitlist, `Escape` keyboard dismissal, `localStorage` persistence, and accessibility/Hindi attributes)
-- **Production Build (`npm run build`):** **Passed** (`vite build` → `dist/index.html` `0.86 kB`, CSS `20.45 kB`, JS `268.38 kB`)
-- **CI/CD & Production Deployment Pipeline:** Configured in `.github/workflows/ci-deploy.yml` (runs `npm ci`, `npm run lint`, `npm test`, `npm run build`, and deploys `dist/` to GitHub Pages on push to `main`).
-- **Live Browser QA (`375px`, `390px`, `768px`, `1366px`, `1440px`):** **Blocked (`RESOURCE_EXHAUSTED 429` on browser automation quota)** — Responsive CSS breakpoints (`1080px`, `1024px`, `768px`) and `overflow-x: hidden` are implemented, but manual browser DevTools verification across those 5 widths is still required.
-- **Final Application Status:** **Prototype & Static/Unit QA Verified; Pending Manual Browser Viewport Check, Real Research/Testing, and Figma Authoring.**
+- **Production Build (`npm run build`):** **Passed** (`vite build` → `dist/index.html` `0.86 kB`, CSS `20.67 kB`, JS `268.38 kB`)
+- **Live Headless Chrome QA (`playwright-core` against `vite preview`):** **Passed** — `0` console errors, `0` page errors, `0` failed local requests; `0` horizontal overflow at `1440px`, `1366px`, `768px`, `390px`, and `375px` (including `375px` Hindi + Low-Vision mode); `h1Count = 1` & `imgsWithoutAlt = 0`; `localStorage` persistence confirmed across reload (`6` enrolments); Course Comparison, 2-Step Enrolment error recovery, and Coordinator Verification confirmed in browser.
+- **CI/CD Pipeline (`.github/workflows/ci-deploy.yml`):** `quality-and-build` (`npm ci`, `lint`, `test`, `build`) passed on GitHub Actions; `deploy-pages` awaits enabling **Settings → Pages → Source: GitHub Actions** in the GitHub repository.
+- **Final Application Status:** **React Prototype & Automated/Browser QA Complete; Pending External Figma Authoring, Real Research Collection, Moderated Usability Testing & GitHub Pages Settings Activation.**
 
 ---
 
 ## 46. Limitations
 
-1. Primary user interviews (`0/5`) and surveys (`0/30`) have not yet been conducted with external participants.
-2. Moderated Round 1 and Round 2 usability sessions (`0/5` per round) have not yet been run, so `+25 pp` and `SUS ≥ 75` targets are unverified.
-3. Figma Design File and Clickable Prototype links are not yet created in an external Figma account.
-4. Automated live browser inspection was blocked by environment quota (`429`), requiring manual browser DevTools spot-checking.
+1. Primary user interviews (`0/5`) and surveys (`0/30`) require real human participants and have not yet been collected.
+2. Moderated Round 1 and Round 2 usability sessions (`0/5` per round) require real human participants, so `+25 pp` and `SUS ≥ 75` targets are unverified.
+3. External Figma Design File and Clickable Prototype URLs must be authored in your Figma account.
+4. GitHub Pages deployment requires a one-time toggle in GitHub repository **Settings → Pages → GitHub Actions**.
 
 ---
 

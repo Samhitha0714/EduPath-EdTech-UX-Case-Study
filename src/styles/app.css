@@ -278,6 +278,7 @@ textarea:focus-visible,
 }
 .course-card-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-2);
@@ -321,6 +322,7 @@ textarea:focus-visible,
   padding-top: var(--space-2);
   border-top: 1px solid var(--border-muted);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: var(--space-2);
@@ -730,9 +732,13 @@ textarea:focus-visible,
 
 @media (max-width: 768px) {
   .container, .top-header-inner, .coord-main {
-    padding-left: var(--space-4);
-    padding-right: var(--space-4);
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
   }
+  .top-header-inner { gap: 6px; }
+  .header-actions { gap: 4px; }
+  .header-actions .btn-sm { padding: 4px 8px; }
+  .brand-btn { font-size: 1.05rem; }
   .nav-links, .desktop-only { display: none; }
   .mobile-menu-btn { display: inline-flex; }
   .mobile-drawer {
@@ -743,7 +749,8 @@ textarea:focus-visible,
   }
   .catalog-layout { grid-template-columns: 1fr; }
   .filter-rail.desktop-rail { display: none; }
-  .mobile-filter-bar { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .mobile-filter-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .mobile-filter-bar > * { min-width: 150px; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .hero-search-form { flex-direction: column; }
   .mobile-sticky-cta {
@@ -762,5 +769,5 @@ textarea:focus-visible,
     box-shadow: var(--shadow-lg);
   }
   .has-mobile-cta { padding-bottom: 84px; }
-  .compare-tray { width: calc(100% - 24px); justify-content: space-between; border-radius: var(--radius-lg); }
+  .compare-tray { width: calc(100% - 24px); flex-wrap: wrap; justify-content: space-between; border-radius: var(--radius-lg); }
 }
