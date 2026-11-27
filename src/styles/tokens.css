@@ -1,0 +1,102 @@
+:root {
+  --primary-50: #eef2ff;
+  --primary-100: #e0e7ff;
+  --primary-600: #4338ca;
+  --primary-700: #3730a3;
+  --primary-900: #1e1b4b;
+
+  --secondary-50: #f0fdfa;
+  --secondary-700: #0f766e;
+
+  --accent-50: #fffbeb;
+  --accent-600: #d97706;
+  --accent-800: #92400e;
+
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-default: #cbd5e1;
+  --border-muted: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-disabled: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --success-bg: #dcfce7;
+  --success-border: #86efac;
+  --success-text: #166534;
+
+  --warning-bg: #fef3c7;
+  --warning-border: #fcd34d;
+  --warning-text: #92400e;
+
+  --error-bg: #fee2e2;
+  --error-border: #fca5a5;
+  --error-text: #991b1b;
+
+  --info-bg: #dbeafe;
+  --info-border: #93c5fd;
+  --info-text: #1e40af;
+
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-caption: 0.75rem;
+  --lh-body: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #4338ca;
+  --card-border-width: 1px;
+  --btn-min-h: 44px;
+}
+
+[data-low-vision='true'] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-default: #0f172a;
+  --border-muted: #0f172a;
+  --text-primary: #000000;
+  --text-secondary: #0f172a;
+  --text-muted: #1e293b;
+  --primary-600: #1e1b4b;
+  --primary-700: #1e1b4b;
+  --secondary-700: #064e3b;
+  --fs-body: 1.1875rem;
+  --fs-sm: 1.0625rem;
+  --fs-caption: 1rem;
+  --lh-body: 1.65;
+  --card-border-width: 2px;
+  --btn-min-h: 50px;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 5px #d97706;
+}
+
+[data-lang='hi'] {
+  --font-heading: var(--font-hindi);
+  --font-body: var(--font-hindi);
+  --lh-body: 1.68;
+}
