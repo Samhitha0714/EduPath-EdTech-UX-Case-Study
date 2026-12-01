@@ -560,7 +560,7 @@ EduPath establishes a research-grounded architecture, cohesive 4px Design System
 
 ---
 
-## 50. Installation, Execution & Deployment Instructions
+## 50. Installation, Maintenance, Extension & Deployment Instructions
 
 ```bash
 npm install
@@ -569,6 +569,12 @@ npm test         # Run Vitest functional & integration tests
 npm run build    # Create production bundle in dist/
 npm run dev      # Start local interactive prototype server
 ```
+
+### Maintenance & Extension Guide
+- **Adding Courses or Changing Pricing Rules:** Update `INITIAL_COURSES` or `calcPricing` (18% GST formula) in `src/data/mockCourses.js`. New courses automatically appear in `CourseListingView`, `CourseComparisonView`, and `CoordinatorWorkspace`.
+- **Adding Additional Languages (e.g., Kannada / Tamil):** Add a new locale key alongside `en` and `hi` in `src/data/i18n.js`, include the matching font stack in `index.html` and `src/styles/tokens.css`, and cycle `lang` in `src/App.jsx`.
+- **Extending Design Tokens:** All colours, spacing multiples (`4px` grid), radii, and Low-Vision AAA overrides are centralised in `src/styles/tokens.css` so theme adjustments propagate globally without touching component CSS.
+- **Stakeholder Presentation Flow (10–12 Min Walkthrough):** (1) Two-sided EdTech abandonment problem → (2) Coursera Heuristic & Udemy Benchmark insights → (3) IA, 5-signal cards & upfront GST transparency → (4) Live demo (`Home → Filters → Compare → 2-Step Enrol Error Recovery → Confirmation → Coordinator Approval → Mobile 375px Hindi & Low-Vision`) → (5) QA results (`0` lint errors, `5/5` integration suites, `0` Chrome console/overflow errors) & honest roadmap for human research/Figma completion.
 
 **Production Deployment (GitHub Pages CI/CD):** Enable **Settings → Pages → Source: GitHub Actions** on `Samhitha0714/EduPath-EdTech-UX-Case-Study`. Every push to `main` runs `.github/workflows/ci-deploy.yml` (`lint → test → build`) and publishes `dist/` automatically.
 
